@@ -23,7 +23,8 @@ public class TableviewSidepanelBook {
         root.setFillWidth(true);
         root.setPadding(new Insets(10));
         root.setMaxWidth(550);
-        root.setPrefWidth(400);
+        root.setPrefWidth(300);
+        root.setMinWidth(310);
 
         VBox content = new VBox(20);
         content.setPadding(new Insets(10));

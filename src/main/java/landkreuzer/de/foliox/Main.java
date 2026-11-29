@@ -37,18 +37,20 @@ public class Main extends Application {
         primaryStage.setFullScreenExitHint("");
         primaryStage.show();
 
-        File bookFile = new File(System.getProperty("user.dir"),
-                "src/main/resources/landkreuzer/de/foliox/formated_books.txt");
+        File bookFile = new File(System.getProperty("user.dir"), "src/main/resources/landkreuzer/de/foliox/formated_books.txt");
 
         String[][] allRows = FileEditor.readAll(bookFile).toArray(new String[0][]);
 
         TableView<String[]> table = TableviewFactory.create(tableColumns, allRows);
-        table.setMinWidth(400);
+        table.setMinWidth(700);
 
         SplitPane split = new SplitPane(table, TableviewSidepanelBook.create("ImagePlaceholder.png", primaryStage));
+
+        TableviewFactory.createColumnToggle(table);
+
         SplitPane.setResizableWithParent(split, false);
         split.setMinWidth(300);
-        split.setPrefWidth(400);
+        split.setPrefWidth(350);
         split.setDividerPositions(0.8);
 
         Map<String, Node> pages = new LinkedHashMap<>();
