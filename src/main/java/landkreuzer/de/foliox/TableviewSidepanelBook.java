@@ -23,8 +23,8 @@ public class TableviewSidepanelBook {
         root.setFillWidth(true);
         root.setPadding(new Insets(10));
         root.setMaxWidth(550);
-        root.setPrefWidth(300);
-        root.setMinWidth(310);
+        root.setPrefWidth(400);
+        root.setBackground(new Background(new BackgroundFill(Color.BLUE, CornerRadii.EMPTY, Insets.EMPTY)));
 
         VBox content = new VBox(20);
         content.setPadding(new Insets(10));
@@ -48,6 +48,7 @@ public class TableviewSidepanelBook {
         VBox.setVgrow(scrollPane, Priority.ALWAYS);
 
         root.getChildren().add(scrollPane);
+
         return root;
     }
 
