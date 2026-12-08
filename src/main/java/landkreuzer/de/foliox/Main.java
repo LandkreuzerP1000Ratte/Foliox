@@ -7,6 +7,7 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TableView;
@@ -56,6 +57,8 @@ public class Main extends Application {
 
         Scene scene = new Scene(root, 1280, 800, Color.web("#313131"));
         scene.getStylesheets().add(getClass().getResource("prism-dark.css").toExternalForm());
+
+        CreateTableContextMenu.crea
 
         primaryStage.setTitle("Foliox");
         primaryStage.setScene(scene);

@@ -1,24 +1,19 @@
 package landkreuzer.de.foliox;
 
-import java.awt.event.MouseEvent;
-import java.beans.EventHandler;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.LinkedHashMap;
 import java.util.List;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
-import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 
 
 public final class TableviewFactory {
 
     private TableviewFactory() {}
-
 
 
 
@@ -39,6 +34,9 @@ public final class TableviewFactory {
         table.getSelectionModel().selectedItemProperty().addListener((obs, oldItem, newItems) -> {
             System.out.println(Arrays.deepToString(newItems));
         });
+
+
+
         return table;
     }
 
@@ -49,24 +47,6 @@ public final class TableviewFactory {
             lines.add(String.join(" | ", row));
         }
     }
-
-
-    public static MenuButton createColumnToggle(TableView<?> table) {
-        MenuButton button = new MenuButton("Spalten");
-        for (TableColumn<?, ?> col : table.getColumns()) {
-            CheckMenuItem item = new CheckMenuItem(col.getText());
-            item.selectedProperty().bindBidirectional(col.visibleProperty());
-            button.getItems().add(item);
-        }
-
-
-        ContextMenu contextMenu = new ContextMenu();
-        MenuItem testItem = new MenuItem("Test");
-        testItem.setOnAction(e -> System.out.println("Test clicked"));
-        contextMenu.getItems().add(testItem);
-        table.setContextMenu(contextMenu);
-
-        return button;
-    }
 }
+
 //public static void removeBook(TableView<String[]> String UUID)
