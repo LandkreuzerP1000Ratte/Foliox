@@ -1,9 +1,6 @@
 package landkreuzer.de.foliox;
 
-import landkreuzer.de.foliox.Enum.MediaCategory;
-import landkreuzer.de.foliox.Enum.MediaType;
-import landkreuzer.de.foliox.Enum.MediaLanguage;
-import landkreuzer.de.foliox.Enum.MediaCondition;
+import landkreuzer.de.foliox.Enum.*;
 
 import java.util.List;
 import java.util.UUID;
@@ -25,17 +22,17 @@ public record Media(
 
     public Media(List<String> item) {
         this(
-                UUID.fromString(item.get(0)),
+                UUID.fromString(item.get(0).trim()),
                 item.get(1),
                 item.get(2),
                 item.get(3),
                 item.get(4),
-                MediaType.valueOf(item.get(5)),
-                MediaLanguage.valueOf(item.get(6)),
+                EnumParser.parse(MediaType.class, item.get(5)),
+                EnumParser.parse(MediaLanguage.class, item.get(6)),
                 item.get(7),
-                MediaCategory.valueOf(item.get(8)),
-                MediaCondition.valueOf(item.get(9)),
-                Boolean.parseBoolean(item.get(10))
+                EnumParser.parse(MediaCategory.class, item.get(8)),
+                EnumParser.parse(MediaCondition.class, item.get(9)),
+                Boolean.parseBoolean(item.get(10).trim())
         );
     }
 

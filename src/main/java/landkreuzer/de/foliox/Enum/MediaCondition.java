@@ -1,6 +1,6 @@
 package landkreuzer.de.foliox.Enum;
 
-public enum MediaCondition {
+public enum MediaCondition implements EnumParser.Labeled {
     GUT("Gut"),
     MITTEL("Mittel"),
     SCHLECHT("Schlecht");

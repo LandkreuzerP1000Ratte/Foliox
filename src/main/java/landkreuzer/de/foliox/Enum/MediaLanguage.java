@@ -1,20 +1,26 @@
 package landkreuzer.de.foliox.Enum;
 
-public enum MediaLanguage {
+public enum MediaLanguage implements EnumParser.Labeled {
     DEUTSCH("Deutsch"),
     ENGLISCH("Englisch"),
-    FRANZÖSISCH("Französisch"),
+    FRANZOESISCH("Französisch"),
     POLNISCH("Polnisch"),
     SPANISCH("Spanisch"),
-    NIEDERLÄNDISCH("Niederländisch");
+    NIEDERLAENDISCH("Niederländisch");
 
-    private final String language;
+    private final String label;
 
-    MediaLanguage(String spr) {
-        this.language = spr;
+    MediaLanguage(String label) {
+        this.label = label;
     }
 
-    public String getSpr() {
-        return language;
+    @Override
+    public String getLabel() {
+        return label;
+    }
+
+    @Override
+    public String toString() {
+        return label;
     }
 }

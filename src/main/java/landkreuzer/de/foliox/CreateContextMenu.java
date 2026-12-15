@@ -11,7 +11,8 @@ public final class CreateContextMenu {
 
     public static ContextMenu create(TableView<?> table) {
         ContextMenu rootMenu = new ContextMenu();
-
+        rootMenu.setAutoHide(true);
+        rootMenu.setPrefWidth(50);
         rootMenu.setOnShowing(new EventHandler<WindowEvent>() {
             public void handle(WindowEvent windowEvent) {
                 System.out.println("showing");
@@ -24,32 +25,20 @@ public final class CreateContextMenu {
             }
         });
 
-        rootMenu.getItems().add(ShowOrHideColoumns(table));
-
-        return null;
+        rootMenu.getItems().add(showOrHideColumns(table));
+        return rootMenu;
     }
 
 
-    public static MenuItem ShowOrHideColoumns(TableView<?> table) {
-        Menu menu = new Menu();
+    public static MenuItem showOrHideColumns(TableView<?> table) {
+        Menu menu = new Menu("Spalten");
 
         for (TableColumn<?, ?> column : table.getColumns()) {
             CheckMenuItem item = new CheckMenuItem(column.getText());
-            item.setSelected(column.isVisible());
-
-            item.selectedProperty().addListener((obs, oldValue, newValue) -> {
-                column.setVisible(newValue);
-                System.out.println(newValue);
-            });
-
-            column.visibleProperty().addListener((obs, oldValue, newValue) -> {
-                item.setSelected(newValue);
-                System.out.println(newValue);
-
-            });
-
+            item.selectedProperty().bindBidirectional(column.visibleProperty());
             menu.getItems().add(item);
         }
+
         return menu;
     }
 }

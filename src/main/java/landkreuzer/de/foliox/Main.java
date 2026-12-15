@@ -7,7 +7,6 @@ import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TableView;
@@ -39,7 +38,7 @@ public class Main extends Application {
         TableView<String[]> table = TableviewFactory.create(tableColumns, allRows);
         table.setMinWidth(250);
 
-        VBox sidepanel = TableviewSidepanelBook.create("ImagePlaceholder.png", primaryStage);
+        VBox sidepanel = TableviewSidePanelBook.create("ImagePlaceholder.png", primaryStage);
         sidepanel.setMinWidth(350);
         sidepanel.setPrefWidth(450);
         sidepanel.setMaxWidth(550);
@@ -58,7 +57,7 @@ public class Main extends Application {
         Scene scene = new Scene(root, 1280, 800, Color.web("#313131"));
         scene.getStylesheets().add(getClass().getResource("prism-dark.css").toExternalForm());
 
-        CreateTableContextMenu.crea
+        table.setContextMenu(CreateContextMenu.create(table));
 
         primaryStage.setTitle("Foliox");
         primaryStage.setScene(scene);

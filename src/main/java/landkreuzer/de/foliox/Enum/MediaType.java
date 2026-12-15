@@ -1,17 +1,17 @@
 package landkreuzer.de.foliox.Enum;
 
-public enum MediaType {
+public enum MediaType implements EnumParser.Labeled {
     BUCH("Buch"),
-    CD("CD"),
-    ZEITUNG("Zeitung");
+    ZEITSCHRIFT("Zeitschrift"),
+    DVD("DVD");
 
-    private final String type;
+    private final String label;
 
     MediaType(String label) {
-        this.type = label;
+        this.label = label;
     }
 
     public String getLabel() {
-        return type;
+        return label;
     }
 }

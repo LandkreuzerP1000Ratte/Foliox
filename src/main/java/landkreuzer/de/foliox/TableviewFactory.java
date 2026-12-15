@@ -15,8 +15,6 @@ public final class TableviewFactory {
 
     private TableviewFactory() {}
 
-
-
     public static TableView<String[]> create(ArrayList<String> columns, String[][] contents) {
         TableView<String[]> table = new TableView<>();
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
@@ -33,9 +31,8 @@ public final class TableviewFactory {
         table.setItems(FXCollections.observableArrayList(contents));
         table.getSelectionModel().selectedItemProperty().addListener((obs, oldItem, newItems) -> {
             System.out.println(Arrays.deepToString(newItems));
+            TableviewSidePanelBook.update(new Media(java.util.Arrays.asList(newItems)));
         });
-
-
 
         return table;
     }

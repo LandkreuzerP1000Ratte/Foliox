@@ -1,6 +1,6 @@
 package landkreuzer.de.foliox.Enum;
 
-public enum MediaCategory {
+public enum MediaCategory implements EnumParser.Labeled {
     KRIMI("Krimi"),
     FANTASY("Fantasy"),
     ROMANE("Romane"),
@@ -18,6 +18,8 @@ public enum MediaCategory {
     public String getLabel() {
         return category;
     }
+
+
 
 
 
