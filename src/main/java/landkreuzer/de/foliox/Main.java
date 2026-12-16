@@ -38,12 +38,17 @@ public class Main extends Application {
         TableView<String[]> table = TableviewFactory.create(tableColumns, allRows);
         table.setMinWidth(250);
 
-        VBox sidepanel = TableviewSidePanelBook.create("ImagePlaceholder.png", primaryStage);
-        sidepanel.setMinWidth(350);
-        sidepanel.setPrefWidth(450);
-        sidepanel.setMaxWidth(550);
+        Scene scene = new Scene(root, 1280, 800, Color.web("#313131"));
+        System.out.println("created:" + scene);
 
-        SplitPane split = new SplitPane(table, sidepanel);
+        VBox sidePanel = TableviewSidePanelBook.create("ImagePlaceholder.png", primaryStage);
+        sidePanel.setMinWidth(350);
+        sidePanel.setPrefWidth(450);
+        sidePanel.setMaxWidth(550);
+
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("prism-dark.css")).toExternalForm());
+
+        SplitPane split = new SplitPane(table, sidePanel);
 
         Map<String, Node> pages = new LinkedHashMap<>();
         pages.put("Bücher", split);
@@ -53,9 +58,6 @@ public class Main extends Application {
 
         root.setLeft(new StagePanel(root, pages));
         root.setCenter(split);
-
-        Scene scene = new Scene(root, 1280, 800, Color.web("#313131"));
-        scene.getStylesheets().add(getClass().getResource("prism-dark.css").toExternalForm());
 
         table.setContextMenu(CreateContextMenu.create(table));
 

@@ -1,36 +1,51 @@
 package landkreuzer.de.foliox;
 
-import javafx.animation.PauseTransition;
+import javafx.geometry.Insets;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseButton;
-import javafx.scene.layout.Border;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.stage.Popup;
 import javafx.stage.PopupWindow;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.MouseEvent;
-import java.beans.EventHandler;
-import java.io.File;
-import java.util.EventListener;
 
 public class Poppy {
 
-    public static void errorPopup(Stage stage, Label errorHead, Label errorTail) { // ich weiß das die bennenung der Variablen scheiße ist *_*
-
-
+    public static Popup errorPopup(Label errorHead, Label errorTail, Stage stage) {
         Popup popup = new Popup();
 
-        BorderPane layout = new BorderPane();
-        layout.onMouseClickedProperty(e -> );
+        errorHead.setTextFill(Color.WHITE);
+        errorHead.setStyle("-fx-font-weight: bold;");
+        errorTail.setTextFill(Color.LIGHTGRAY);
 
-        ImageView alertIcon = new ImageView(String.valueOf(Poppy.class.getResource("/landkreuzer/de/foliox/" + "alertIcon.svg")));
+        VBox layout = new VBox(5, errorHead, errorTail);
+        layout.setPadding(new Insets(10));
+        layout.setMinSize(160, 65);
+        layout.setStyle("-fx-background-color: #442222;"
+                + "-fx-border-color: #ff5555;"
+                + "-fx-background-radius: 6; -fx-border-radius: 6;");
 
+        layout.setOnMouseClicked(e -> popup.hide());
 
         popup.getContent().add(layout);
+        popup.setAutoFix(true);
 
+
+        popup.setOnShown(e -> {
+            popup.setX(stage.getX() + stage.getWidth()  - popup.getWidth()  - 10);
+            popup.setY(stage.getY() + stage.getHeight() - popup.getHeight() - 10);
+
+            System.out.print("Soll: "); System.out.print(stage.getX() + stage.getWidth() - popup.getWidth() - 10);
+            System.out.print("Ist: "); System.out.print(popup.getX());
+
+            System.out.print("");
+
+            System.out.print("Soll: "); System.out.print(stage.getY() + stage.getHeight() - popup.getHeight() - 10);
+            System.out.print("Ist: "); System.out.print(popup.getY());
+        });
+
+        popup.show(stage);
+
+        return popup;
     }
 }

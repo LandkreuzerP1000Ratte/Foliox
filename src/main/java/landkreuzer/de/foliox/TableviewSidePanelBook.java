@@ -4,7 +4,7 @@ import java.net.URL;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import javafx.animation.PauseTransition;
+import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
@@ -120,15 +120,28 @@ public class TableviewSidePanelBook {
             content.setPadding(new Insets(10));
 
         URL resource = TableviewSidePanelBook.class.getResource("/landkreuzer/de/foliox/" + defImageName);
-            if (resource != null) {
+            //if (resource != null) {
+            if (resource == null) {
             ImageView defImage = new ImageView(new Image(resource.toExternalForm()));
             defImage.setPreserveRatio(true);
             defImage.setFitWidth(150);
             content.getChildren().add(defImage);
         } else {
-            Label popupLabel = new Label("Default Image was not found: " + defImageName);
-            popupLabel.setStyle("-fx-background-color: #39b0bf; -fx-padding: 8; -fx-border-color: black;");
-            Poppy.popupErrorDisplay(primaryStage, popupLabel);
+                Label headError = new Label("Error: 404 File not found");
+                Label tailError = new Label("Default Image was not found: " + defImageName);
+
+                Platform.runLater(() -> {
+                    Popup popup = Poppy.errorPopup(headError, tailError, primaryStage);
+                    System.out.println(popup.isShowing());
+                    System.out.println(popup.getY());
+                    System.out.println(popup.getX());
+                    System.out.println(popup.getScene());
+                    System.out.println();
+                    System.out.println(popup.getScene().getWidth());
+                    System.out.println(popup.getScene().getHeight());
+                });
+
+
         }
 
         ScrollPane scrollPane = new ScrollPane(content);
@@ -136,7 +149,4 @@ public class TableviewSidePanelBook {
 
             return scrollPane;
     }
-
-
-
 }
