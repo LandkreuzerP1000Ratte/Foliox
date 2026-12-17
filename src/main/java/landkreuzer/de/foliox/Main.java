@@ -1,6 +1,7 @@
 package landkreuzer.de.foliox;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.*;
 
 import javafx.application.Application;
@@ -18,8 +19,9 @@ import javafx.stage.Stage;
 
 public class Main extends Application {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         launch(args);
+        AppPaths.init();
     }
 
     private final ArrayList<String> tableColumns = new ArrayList<>(List.of("UUID", "Barcode", "Title", "Author", "Publisher", "Type", "Language", "Borrowed", "Category", "Condition", "Available"));
@@ -35,13 +37,13 @@ public class Main extends Application {
 
         String[][] allRows = FileEditor.readAll(bookFile).toArray(new String[0][]);
 
-        TableView<String[]> table = TableviewFactory.create(tableColumns, allRows);
+        TableView<String[]> table = TableviewFactory.create(tableColumns, allRows, primaryStage);
         table.setMinWidth(250);
 
         Scene scene = new Scene(root, 1280, 800, Color.web("#313131"));
         System.out.println("created:" + scene);
 
-        VBox sidePanel = TableviewSidePanelBook.create("ImagePlaceholder.png", primaryStage);
+        VBox sidePanel = TableviewSidePanelBook.create("ImagePlaceholder.png", table, primaryStage);
         sidePanel.setMinWidth(350);
         sidePanel.setPrefWidth(450);
         sidePanel.setMaxWidth(550);

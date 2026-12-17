@@ -1,6 +1,9 @@
 package landkreuzer.de.foliox;
 
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -12,7 +15,6 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import javafx.stage.Popup;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -21,9 +23,10 @@ public class TableviewSidePanelBook {
 
     private static final LinkedHashMap<String, String> itemMap = new LinkedHashMap<>();
     private static TableView<Map.Entry<String, String>> table;
+    private static Image defaultImage;
+    private static ImageView imageView;
 
-
-    public static VBox create(String defImageName, Stage primaryStage) {
+    public static VBox create(String defImageName, TableView<String[]> tableView, Stage primaryStage) {
         VBox root = new VBox(10);
         root.setFillWidth(true);
         root.setPadding(new Insets(10));
@@ -42,8 +45,6 @@ public class TableviewSidePanelBook {
         itemMap.put("Category:",   "n/d");
         itemMap.put("Condition:",  "n/d");
         itemMap.put("Available:",  "n/d");
-
-
 
 
         VBox items = new VBox(20);
@@ -92,11 +93,44 @@ public class TableviewSidePanelBook {
 
         root.getChildren().addAll(createCover(primaryStage, defImageName), items);
 
+        tableView.getSelectionModel().selectedItemProperty().addListener((obs, oldItem, newItem) -> {
+            if (newItem == null) return;
+            Media media = new Media(Arrays.asList(newItem));
+            updateTable(media);
+            updateCover(media);
+        });
+
         return root;
     }
 
 
-    public static void update(Media selected) {
+    public static ScrollPane createCover(Stage primaryStage, String defImageName) {
+        VBox content = new VBox(20);
+        content.setPadding(new Insets(10));
+
+        imageView = new ImageView();
+        imageView.setPreserveRatio(true);
+        imageView.setFitWidth(150);
+        content.getChildren().add(imageView);   // immer einfügen
+
+        URL resource = TableviewSidePanelBook.class
+                .getResource("/landkreuzer/de/foliox/" + defImageName);
+        if (resource != null) {
+            defaultImage = new Image(resource.toExternalForm());
+            imageView.setImage(defaultImage);
+        } else {
+            Label headError = new Label("Error: 404 File not found");
+            Label tailError = new Label("Default Image was not found: " + defImageName);
+            Platform.runLater(() -> Poppy.errorPopup(headError, tailError, primaryStage));
+        }
+
+        ScrollPane scrollPane = new ScrollPane(content);
+        scrollPane.setFitToWidth(true);
+        return scrollPane;
+    }
+
+
+    public static void updateTable(Media selected) {
         if (table == null || selected == null) return;
 
         itemMap.put("UUID:",       String.valueOf(selected.getUuid()));
@@ -115,38 +149,14 @@ public class TableviewSidePanelBook {
     }
 
 
-    public static ScrollPane createCover(Stage primaryStage, String defImageName) {
-        VBox content = new VBox(20);
-            content.setPadding(new Insets(10));
+    public static void updateCover(Media selected) {
+        if (imageView == null || selected == null) return;
 
-        URL resource = TableviewSidePanelBook.class.getResource("/landkreuzer/de/foliox/" + defImageName);
-            //if (resource != null) {
-            if (resource == null) {
-            ImageView defImage = new ImageView(new Image(resource.toExternalForm()));
-            defImage.setPreserveRatio(true);
-            defImage.setFitWidth(150);
-            content.getChildren().add(defImage);
+        Path file = AppPaths.COVERS.resolve(selected.getUuid() + ".png");
+        if (Files.exists(file)) {
+            imageView.setImage(new Image(file.toUri().toString()));
         } else {
-                Label headError = new Label("Error: 404 File not found");
-                Label tailError = new Label("Default Image was not found: " + defImageName);
-
-                Platform.runLater(() -> {
-                    Popup popup = Poppy.errorPopup(headError, tailError, primaryStage);
-                    System.out.println(popup.isShowing());
-                    System.out.println(popup.getY());
-                    System.out.println(popup.getX());
-                    System.out.println(popup.getScene());
-                    System.out.println();
-                    System.out.println(popup.getScene().getWidth());
-                    System.out.println(popup.getScene().getHeight());
-                });
-
-
+            imageView.setImage(defaultImage);   // zurück auf Platzhalter
         }
-
-        ScrollPane scrollPane = new ScrollPane(content);
-            scrollPane.setFitToWidth(true);
-
-            return scrollPane;
     }
 }

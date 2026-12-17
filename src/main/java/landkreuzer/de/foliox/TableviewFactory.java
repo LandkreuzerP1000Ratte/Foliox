@@ -9,13 +9,14 @@ import java.util.List;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.scene.control.*;
+import javafx.stage.Stage;
 
 
 public final class TableviewFactory {
 
     private TableviewFactory() {}
 
-    public static TableView<String[]> create(ArrayList<String> columns, String[][] contents) {
+    public static TableView<String[]> create(ArrayList<String> columns, String[][] contents, Stage primaryStage) {
         TableView<String[]> table = new TableView<>();
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
 
@@ -29,10 +30,7 @@ public final class TableviewFactory {
             table.getColumns().add(column);
         }
         table.setItems(FXCollections.observableArrayList(contents));
-        table.getSelectionModel().selectedItemProperty().addListener((obs, oldItem, newItems) -> {
-            System.out.println(Arrays.deepToString(newItems));
-            TableviewSidePanelBook.update(new Media(java.util.Arrays.asList(newItems)));
-        });
+
 
         return table;
     }
