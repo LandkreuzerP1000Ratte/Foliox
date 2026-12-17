@@ -111,7 +111,7 @@ public class TableviewSidePanelBook {
         imageView = new ImageView();
         imageView.setPreserveRatio(true);
         imageView.setFitWidth(150);
-        content.getChildren().add(imageView);   // immer einfügen
+        content.getChildren().add(imageView);
 
         URL resource = TableviewSidePanelBook.class
                 .getResource("/landkreuzer/de/foliox/" + defImageName);
@@ -156,7 +156,7 @@ public class TableviewSidePanelBook {
         if (Files.exists(file)) {
             imageView.setImage(new Image(file.toUri().toString()));
         } else {
-            imageView.setImage(defaultImage);   // zurück auf Platzhalter
+            imageView.setImage(defaultImage);
         }
     }
 }

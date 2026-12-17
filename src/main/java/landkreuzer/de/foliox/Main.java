@@ -6,13 +6,13 @@ import java.util.*;
 
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TableView;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
@@ -37,20 +37,27 @@ public class Main extends Application {
 
         String[][] allRows = FileEditor.readAll(bookFile).toArray(new String[0][]);
 
-        TableView<String[]> table = TableviewFactory.create(tableColumns, allRows, primaryStage);
+        TableView<String[]> tabl = TableviewFactory.create(tableColumns, allRows, primaryStage);
+        VBox table = new VBox(tabl);
+        VBox.setVgrow(table, Priority.ALWAYS);
         table.setMinWidth(250);
+
 
         Scene scene = new Scene(root, 1280, 800, Color.web("#313131"));
         System.out.println("created:" + scene);
 
-        VBox sidePanel = TableviewSidePanelBook.create("ImagePlaceholder.png", table, primaryStage);
+        VBox sidePanel = TableviewSidePanelBook.create("ImagePlaceholder.png", tabl, primaryStage);
         sidePanel.setMinWidth(350);
         sidePanel.setPrefWidth(450);
         sidePanel.setMaxWidth(550);
 
-        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("prism-dark.css")).toExternalForm());
+        HBox bar = TableviewFactory.bottomBar();
+        bar.setMaxHeight(50);
+        bar.setBackground(new Background(new BackgroundFill(Color.RED, CornerRadii.EMPTY, Insets.EMPTY)));
+        VBox vBox = new VBox(table, bar);
 
-        SplitPane split = new SplitPane(table, sidePanel);
+
+        SplitPane split = new SplitPane(vBox, sidePanel);
 
         Map<String, Node> pages = new LinkedHashMap<>();
         pages.put("Bücher", split);
@@ -61,7 +68,9 @@ public class Main extends Application {
         root.setLeft(new StagePanel(root, pages));
         root.setCenter(split);
 
-        table.setContextMenu(CreateContextMenu.create(table));
+        tabl.setContextMenu(CreateContextMenu.create(tabl));
+
+        scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("prism-dark.css")).toExternalForm());
 
         primaryStage.setTitle("Foliox");
         primaryStage.setScene(scene);

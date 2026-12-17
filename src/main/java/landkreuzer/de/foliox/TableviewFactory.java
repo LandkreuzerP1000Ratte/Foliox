@@ -3,12 +3,12 @@ package landkreuzer.de.foliox;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
 
@@ -31,8 +31,19 @@ public final class TableviewFactory {
         }
         table.setItems(FXCollections.observableArrayList(contents));
 
-
         return table;
+    }
+
+    public static HBox bottomBar() {
+
+        HBox bar = new HBox();
+
+
+
+        Button searchButton = new Button("Search");
+        bar.getChildren().add(searchButton);
+
+        return bar;
     }
 
 
